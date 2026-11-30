@@ -1,0 +1,9 @@
+Engine Sound, pbonnard, version 0.1.0, commit 3bb78e6477c992aee8baabee16a890a7a2f92a6e
+https://github.com/pbonnard/engine-sound
+Upstream README and package manifests declare MIT. The inspected commit has no separate LICENSE file.
+Copyright in the port remains with its contributors. SBC LAB 09 modifies the Rust core: direct-injection heat-release approximation and additional ABI telemetry. The modified WASM is built from third_party/engine-sound.
+Port of Engine Simulator by Ange Yaghi, MIT.
+https://github.com/ange-yaghi/engine-sim
+SBC motor.js, worker.js, app.js and index.html are our own adapter and UI.
+
+LAB 12: uses the modified Engine Sound WASM and SBC LAB 11 dynamic diesel and exhaust model. Source: third_party/engine-sound and web/turbo-lab in the SBC repository.
