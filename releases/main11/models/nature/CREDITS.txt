@@ -1,0 +1,5 @@
+Quaternius — Stylized Nature MegaKit Standard (CC0 1.0).
+https://quaternius.com/packs/stylizednaturemegakit.html
+https://store.godotengine.org/asset/quaternius/stylized-nature-megakit/
+Original ZIP SHA256 298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9
+SBC adaptations: reduced diffuse textures, removed normal maps, orthographic impostors.

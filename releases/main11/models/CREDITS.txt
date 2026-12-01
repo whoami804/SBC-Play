@@ -1,0 +1,4 @@
+"Tractor Unit" by vinish.dev (https://vinish.dev/free-3d-models/trucks), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Adapted in SBC: mesh grouping, visual alignment and animated wheels, cabin and steering wheel.
+
+"Tipper Truck" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted in SBC: chassis alignment, independently controlled wheels and cab mounting.
