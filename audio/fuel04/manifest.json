@@ -1,0 +1,44 @@
+[
+  {
+    "file": "om460-start.wav",
+    "seconds": 2.77,
+    "peak": 0.849395751953125,
+    "source": "om460-raw.wav",
+    "begin": 0
+  },
+  {
+    "file": "om460-stop.wav",
+    "seconds": 1.5910204081632653,
+    "peak": 0.755859375,
+    "source": "om460-raw.wav",
+    "begin": 4.6
+  },
+  {
+    "file": "om460-dry.wav",
+    "seconds": 4.252154195011338,
+    "peak": 0.806396484375,
+    "source": "om460-dry.wav",
+    "begin": 0
+  },
+  {
+    "file": "d13-start.wav",
+    "seconds": 2.77,
+    "peak": 0.9407958984375,
+    "source": "d13-raw.wav",
+    "begin": 0
+  },
+  {
+    "file": "d13-stop.wav",
+    "seconds": 1.5910204081632653,
+    "peak": 0.85833740234375,
+    "source": "d13-raw.wav",
+    "begin": 4.6
+  },
+  {
+    "file": "d13-dry.wav",
+    "seconds": 4.252154195011338,
+    "peak": 0.80517578125,
+    "source": "d13-dry.wav",
+    "begin": 0
+  }
+]

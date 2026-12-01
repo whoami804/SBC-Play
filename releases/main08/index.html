@@ -1,0 +1,170 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Siga Bem Caminhoneiro</title><style>
+html,body{margin:0;width:100%;height:100%;background:#121b1c;color:#f6f2e9;font:14px system-ui;overflow:hidden}
+[hidden]{display:none!important}
+body:not([data-ui="playing"]) #edge-bar,body:not([data-ui="playing"]) #driving-hud,body:not([data-ui="playing"]) #nav-hud,body:not([data-ui="playing"]) #hud,body:not([data-ui="playing"]) #load-panel,body:not([data-ui="playing"]) #controls{visibility:hidden;pointer-events:none}
+body[data-ui="loading"] #game,body[data-ui="error"] #game{visibility:hidden}
+body:not([data-ui="playing"]) #game{pointer-events:none}
+#menu-overlay{position:fixed;inset:0;z-index:50;isolation:isolate;overflow:auto;touch-action:pan-y;background:linear-gradient(90deg,#0d1518f5 0%,#111b20df 34%,#17232945 72%,#111a2540),linear-gradient(0deg,#10191de8,transparent 45%);padding:max(24px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));display:flex;align-items:center}
+#menu-overlay[hidden]{display:none}
+#menu-overlay .menu-landscape{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+body[data-ui="loading"] .menu-landscape,body[data-ui="error"] .menu-landscape{opacity:1!important}
+body[data-ui="loading"] #menu-overlay::before,body[data-ui="error"] #menu-overlay::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0d1518f5,#111b20c7 42%,#18202325 100%),linear-gradient(0deg,#11191ed9,transparent 65%)}
+#menu-overlay .menu-shell{width:min(420px,100%);position:relative;display:grid;gap:20px;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+#menu-overlay .menu-brand h1{margin:0;font-size:clamp(36px,6.6vw,68px);font-weight:950;font-style:italic;letter-spacing:-2px;line-height:.89;text-transform:uppercase}
+#menu-overlay .menu-brand h1 span{display:block;color:#e4b466;font-size:.59em;letter-spacing:-.8px;margin-top:6px}
+#menu-overlay .menu-brand small{display:block;color:#dec08b;font-size:10px;letter-spacing:3px;font-weight:700}
+#menu-overlay .menu-brand p{margin:12px 0 0;color:#e4e6df;font-size:14px}
+#boot-panel{display:grid;gap:9px;max-width:420px}
+#boot-panel .boot-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#e5b46b;font-size:11px;font-weight:800;letter-spacing:1.2px}
+#boot-panel .boot-road{height:5px;overflow:hidden;background:#ffffff25;position:relative;border-radius:1px}
+#boot-bar{height:100%;background:#e7b768;width:100%;transform-origin:left}
+#boot-bar[data-mode="indeterminate"]{width:32%;animation:boot-drive 1.3s ease-in-out infinite;will-change:transform}
+#boot-bar[data-mode="determinate"]{animation:none;transition:width .12s linear}
+@keyframes boot-drive{0%{transform:translateX(-110%)}100%{transform:translateX(420%)}}
+#boot-text{margin:0;font-size:16px;font-weight:700;color:#f8f4e9}
+#boot-detail,#boot-elapsed{margin:0;font-size:12px;color:#c7cfcf;line-height:1.45}
+#boot-steps{display:flex;gap:5px}
+#boot-steps span{height:3px;flex:1;background:#ffffff26}
+#boot-steps span[data-state="done"]{background:#e4b466}
+#boot-steps span[data-state="active"]{background:#e4b46685}
+@media(prefers-reduced-motion:reduce){#boot-bar[data-mode="indeterminate"]{animation:none}}
+@media(orientation:portrait){#menu-overlay{align-items:flex-end;background:linear-gradient(0deg,#10191ff7 0%,#10191fe6 35%,#111a2550 70%,transparent);padding-bottom:max(32px,env(safe-area-inset-bottom))}body[data-ui="loading"] #menu-overlay::before,body[data-ui="error"] #menu-overlay::before{background:linear-gradient(0deg,#10191ff9,#10191fbf 44%,#10191f30 100%)}#menu-overlay .menu-shell{gap:16px}#menu-overlay .menu-brand h1{font-size:clamp(37px,11vw,58px)}}
+body[data-ui="loading"][data-loading-scene="true"] #game{visibility:visible}
+body[data-ui="loading"][data-loading-scene="true"] .menu-landscape{opacity:0!important}
+.boot-tip{border-left:3px solid #dfad63;padding:8px 12px;background:#10191f9c;margin-top:8px;max-width:410px}
+.boot-tip small{font-size:10px;color:#e4b466;letter-spacing:1.7px;font-weight:800}
+.boot-tip p{margin:6px 0 0;font-size:13px;line-height:1.4;color:#e8e9e1}
+@media(max-height:500px) and (orientation:landscape){.boot-tip{margin-top:2px;padding:5px 8px}.boot-tip p{font-size:11px;margin-top:3px}#boot-panel{gap:5px}}
+</style>  <script type="module" crossorigin src="/SBC-Play/releases/main08/assets/index-CcNXMGQ8.js"></script>
+  <link rel="stylesheet" crossorigin href="/SBC-Play/releases/main08/assets/index-Bi9NDWsW.css">
+</head><body data-ui="loading"><main id="game" aria-label="Cenário do jogo"></main>
+<section id="menu-overlay" aria-label="Menu do jogo">
+ <svg class="menu-landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#91a9b0"/><stop offset="1" stop-color="#f4c991"/></linearGradient><linearGradient id="pit" x2="0" y2="1"><stop stop-color="#aa936b"/><stop offset="1" stop-color="#625d4c"/></linearGradient></defs>
+ <path fill="url(#sky)" d="M0 0h1600v900H0z"/><circle cx="1260" cy="220" r="96" fill="#ffe2ac" opacity=".8"/>
+ <path fill="#738179" d="M0 385L180 235l160 99 197-181 175 205 175-95 154 93 214-145 345 154v535H0Z"/>
+ <path fill="#7a795f" d="M0 465L235 316l190 114 185-42 206-55 243 140 194-103 347 45v485H0Z"/>
+ <path fill="url(#pit)" d="M0 528L300 485l302 95 290-133 312-27 396 65v415H0Z"/>
+ <path fill="#a49375" d="M712 510l231-78 278-12 379 65v44l-388-55-253 20-232 74Z"/>
+ <path fill="#756e58" d="M859 575l127-53 226-19 388 52v42l-382-41-205 18-130 62Z"/>
+ <path fill="#b3a07b" d="M1000 625l220-40 380 47v52l-378-49-186 40Z"/>
+ <path fill="#595b55" d="M836 900L1130 645l-11-26-269-56-118 28 300 93-490 216Z"/>
+ <path fill="#d8bd83" d="M697 900l391-229-278-94 16-4 296 96-353 231Z" opacity=".85"/>
+ <path fill="#c8b18b" d="M0 740l270-35 215 61-137 134H0Z" opacity=".55"/>
+ </svg>
+ <div class="menu-shell">
+  <header class="menu-brand"><small>SBC / SIMULAÇÃO DE TRANSPORTE</small><h1>Siga Bem<span>Caminhoneiro</span></h1><p id="menu-subtitle">Preparando sua próxima viagem</p></header>
+  <div id="boot-panel" role="status" aria-live="polite">
+   <div class="boot-head"><span id="boot-stage">ETAPA 1 DE 7</span><span id="boot-file-percent">INICIALIZANDO</span></div>
+   <div class="boot-road"><div id="boot-bar" data-mode="indeterminate"></div></div>
+   <p id="boot-text">Carregando arquivos do jogo…</p>
+   <p id="boot-detail">Preparando o motor do simulador e seus recursos.</p>
+   <div id="boot-steps" aria-hidden="true"><span data-state="active"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+   <p id="boot-elapsed">Iniciando conexão…</p>
+   <aside class="boot-tip"><small id="tip-heading">DICA DE CONDUÇÃO · 01</small><p id="tip-text">Reduza a velocidade antes de entrar em curvas. Com carga, o caminhão precisa de mais espaço para frear.</p></aside>
+  </div>
+  <div id="menu-main" class="menu-actions" hidden>
+   <button id="play-game" class="primary-action"><span class="nav-arrow" aria-hidden="true">▶</span> Jogar <small>Entrar na estrada</small></button>
+   <button id="main-settings">Configurações <span aria-hidden="true">›</span></button>
+   <button id="play-lab">Modo laboratório <span aria-hidden="true">›</span></button>
+   <nav class="menu-scenarios" aria-label="Escolher cenário"><span>ESCOLHER CENÁRIO</span><a href="?map=quarry">Pedreira</a><a href="?truck=tipper">Pista plana</a><a href="?truck=tipper&amp;uphill=1">Subida 12%</a><a href="?truck=tipper&amp;descent=1">Descida 12%</a></nav>
+  </div>
+  <div id="menu-pause" class="menu-actions" hidden>
+   <div class="section-label">VIAGEM PAUSADA</div>
+   <button id="resume-game" class="primary-action"><span class="nav-arrow" aria-hidden="true">▶</span> Continuar</button>
+   <button id="pause-settings">Configurações <span aria-hidden="true">›</span></button>
+   <button id="pause-debug">Diagnósticos <span aria-hidden="true">›</span></button>
+   <button id="restart-game">Reiniciar veículo <span aria-hidden="true">›</span></button>
+   <button id="return-main">Voltar ao menu principal <span aria-hidden="true">›</span></button>
+  </div>
+  <div id="menu-settings" class="menu-actions" hidden>
+   <div class="section-label">PREFERÊNCIAS DO JOGADOR</div><h2>Configurações</h2>
+   <label class="setting-row" for="sound-pref">Som do motor <input type="checkbox" id="sound-pref" checked></label>
+   <label class="setting-row" for="quality-pref">Qualidade gráfica <select id="quality-pref"><option value="normal">Normal</option><option value="eco">Econômica</option></select></label><label class="setting-row" for="controls-pref">Tamanho dos controles <select id="controls-pref"><option value="normal">Normal</option><option value="compact">Compacto</option></select></label>
+   <small>O som inicia ao entrar na partida. Qualidade econômica reduz a resolução de renderização.</small>
+   <button id="settings-back">‹ Voltar</button>
+  </div>
+  <div id="menu-error" class="menu-actions" hidden><button id="retry-game" class="primary-action" onclick="location.reload()">Tentar novamente</button></div>
+  <footer>SBC · MAIN 0.8 <i></i> TRANSPORTE</footer>
+ </div>
+ <div class="menu-route" aria-hidden="true"><span class="route-marker"></span><div><small>ROTA ATUAL</small><strong id="route-name">Preparando cenário</strong></div></div>
+</section>
+<div id="view-safe" aria-hidden="true"></div>
+<header id="edge-bar">
+ <div class="edge-actions" role="group" aria-label="Sessão e câmera"><button id="pause-game" aria-label="Pausar">Ⅱ</button><button id="camera" aria-label="Alternar câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+
+ <div class="edge-tools"><button id="map-toggle" aria-expanded="false" aria-controls="minimap" hidden>Mapa +</button><button id="functions-toggle" aria-expanded="false" aria-controls="functions-menu" aria-label="Funções do caminhão">☰</button><div id="functions-menu" hidden><div id="operation-shortcuts" role="group" aria-label="Operações do caminhão"><button id="cargo-toggle" aria-expanded="false" aria-controls="cargo-panel">Caçamba</button><button id="diff-toggle" aria-expanded="false" aria-controls="diff-panel">Dif. livre</button></div><button id="development-toggle" aria-expanded="false" aria-controls="development-tools">Desenvolvimento</button><div id="development-tools" hidden><button id="sound" hidden disabled aria-pressed="false">Som</button><button id="debug-toggle" aria-expanded="false" aria-controls="debug-body">Debug +</button><button id="lab-toggle" aria-expanded="false" aria-controls="lab-body">Lab +</button></div></div></div>
+</header>
+<section id="driving-hud" aria-label="Painel de instrumentos">
+<div class="arocs-cluster">
+ <div class="cluster-instrument"><svg class="cluster-dial" viewBox="0 0 150 138" aria-hidden="true"><circle cx="75" cy="73" r="65" fill="#0c141a" stroke="#798f9d" stroke-width="2"/><circle cx="75" cy="73" r="60" fill="#131f27" stroke="#03080b" stroke-width="1.5"/><path d="M32.56 97.50 L25.64 101.50" stroke="#d8f3ff" stroke-width="2.1"/><text x="40.36" y="96.00" font-size="10" fill="#eefbff" text-anchor="middle">0</text><path d="M25.20 91.13 L21.44 92.50" stroke="#d8f3ff" stroke-width="0.8"/><path d="M22.81 82.20 L18.87 82.90" stroke="#d8f3ff" stroke-width="0.8"/><path d="M22.00 73.00 L18.00 73.00" stroke="#d8f3ff" stroke-width="0.8"/><path d="M26.74 64.49 L18.87 63.10" stroke="#d8f3ff" stroke-width="2.1"/><text x="35.61" y="69.05" font-size="10" fill="#eefbff" text-anchor="middle">20</text><path d="M25.20 54.87 L21.44 53.50" stroke="#d8f3ff" stroke-width="0.8"/><path d="M29.10 46.50 L25.64 44.50" stroke="#d8f3ff" stroke-width="0.8"/><path d="M34.40 38.93 L31.34 36.36" stroke="#d8f3ff" stroke-width="0.8"/><path d="M43.50 35.46 L38.36 29.34" stroke="#d8f3ff" stroke-width="2.1"/><text x="49.29" y="45.36" font-size="10" fill="#eefbff" text-anchor="middle">40</text><path d="M48.50 27.10 L46.50 23.64" stroke="#d8f3ff" stroke-width="0.8"/><path d="M56.87 23.20 L55.50 19.44" stroke="#d8f3ff" stroke-width="0.8"/><path d="M65.80 20.81 L65.10 16.87" stroke="#d8f3ff" stroke-width="0.8"/><path d="M75.00 24.00 L75.00 16.00" stroke="#d8f3ff" stroke-width="2.1"/><text x="75.00" y="36.00" font-size="10" fill="#eefbff" text-anchor="middle">60</text><path d="M84.20 20.81 L84.90 16.87" stroke="#d8f3ff" stroke-width="0.8"/><path d="M93.13 23.20 L94.50 19.44" stroke="#d8f3ff" stroke-width="0.8"/><path d="M101.50 27.10 L103.50 23.64" stroke="#d8f3ff" stroke-width="0.8"/><path d="M106.50 35.46 L111.64 29.34" stroke="#d8f3ff" stroke-width="2.1"/><text x="100.71" y="45.36" font-size="10" fill="#eefbff" text-anchor="middle">80</text><path d="M115.60 38.93 L118.66 36.36" stroke="#d8f3ff" stroke-width="0.8"/><path d="M120.90 46.50 L124.36 44.50" stroke="#d8f3ff" stroke-width="0.8"/><path d="M124.80 54.87 L128.56 53.50" stroke="#d8f3ff" stroke-width="0.8"/><path d="M123.26 64.49 L131.13 63.10" stroke="#d8f3ff" stroke-width="2.1"/><text x="114.39" y="69.05" font-size="10" fill="#eefbff" text-anchor="middle">100</text><path d="M128.00 73.00 L132.00 73.00" stroke="#d8f3ff" stroke-width="0.8"/><path d="M127.19 82.20 L131.13 82.90" stroke="#d8f3ff" stroke-width="0.8"/><path d="M124.80 91.13 L128.56 92.50" stroke="#d8f3ff" stroke-width="0.8"/><path d="M117.44 97.50 L124.36 101.50" stroke="#d8f3ff" stroke-width="2.1"/><text x="109.64" y="96.00" font-size="10" fill="#eefbff" text-anchor="middle">120</text><text x="75" y="101" font-size="9" text-anchor="middle" fill="#9ec9dc">km/h</text><g id="speed-needle" transform="rotate(-120 75 73)"><path d="M72.9 82 L74.4 20 L75.6 20 L77.1 82 Z" fill="#ff784b" stroke="#ffb284" stroke-width=".4"/></g><circle cx="75" cy="73" r="6" fill="#253945" stroke="#a5c5d4"/></svg><b id="instrument-speed">0</b><div class="cluster-secondary"><span>Diesel</span><span class="unavailable-gauge">—</span></div></div>
+ <div class="cluster-computer">
+ <div class="cluster-computer-head"><button id="board-prev" aria-label="Página anterior">‹</button><span id="board-title">Veículo</span><button id="board-next" aria-label="Próxima página">›</button></div>
+ <div id="board-content" aria-live="off"><span id="board-line1"></span><span id="board-line2"></span><span id="board-line3"></span></div>
+ <div class="cluster-status"><b id="instrument-gear">D1</b><span id="board-program">ST</span><small id="instrument-load">14 t</small></div>
+ <div class="instrument-warnings"><span id="warning-parking" hidden>Ⓟ</span><span id="warning-brakes" hidden></span><span id="warning-engine" hidden></span><span id="warning-rpm" hidden></span><span id="board-pto" hidden>PTO</span><span id="board-diff" hidden>DIF</span><span id="board-bed" hidden>CAÇ</span></div>
+ </div>
+ <div class="cluster-instrument"><svg class="cluster-dial" viewBox="0 0 150 138" aria-hidden="true"><circle cx="75" cy="73" r="65" fill="#0c141a" stroke="#798f9d" stroke-width="2"/><circle cx="75" cy="73" r="60" fill="#131f27" stroke="#03080b" stroke-width="1.5"/><path d="M38.36 29.34 A57 57 0 0 1 82.93 16.55" fill="none" stroke="#61dc7c" stroke-width="4"/><path d="M98.18 20.93 A57 57 0 0 1 122.26 41.13" fill="none" stroke="#ffc15a" stroke-width="4"/><path d="M126.23 48.01 A57 57 0 0 1 124.36 101.50" fill="none" stroke="#ff625b" stroke-width="4"/><path d="M32.56 97.50 L25.64 101.50" stroke="#d8f3ff" stroke-width="2.1"/><text x="40.36" y="96.00" font-size="10" fill="#eefbff" text-anchor="middle">0</text><path d="M25.86 92.85 L22.15 94.35" stroke="#d8f3ff" stroke-width="0.8"/><path d="M23.57 85.82 L19.69 86.79" stroke="#d8f3ff" stroke-width="0.8"/><path d="M22.29 78.54 L18.31 78.96" stroke="#d8f3ff" stroke-width="0.8"/><path d="M22.03 71.15 L18.03 71.01" stroke="#d8f3ff" stroke-width="0.8"/><path d="M26.74 64.49 L18.87 63.10" stroke="#d8f3ff" stroke-width="2.1"/><text x="35.61" y="69.05" font-size="10" fill="#eefbff" text-anchor="middle">5</text><path d="M24.59 56.62 L20.79 55.39" stroke="#d8f3ff" stroke-width="0.8"/><path d="M27.36 49.77 L23.77 48.01" stroke="#d8f3ff" stroke-width="0.8"/><path d="M31.06 43.36 L27.74 41.13" stroke="#d8f3ff" stroke-width="0.8"/><path d="M35.61 37.54 L32.64 34.86" stroke="#d8f3ff" stroke-width="0.8"/><path d="M43.50 35.46 L38.36 29.34" stroke="#d8f3ff" stroke-width="2.1"/><text x="49.29" y="45.36" font-size="10" fill="#eefbff" text-anchor="middle">10</text><path d="M46.91 28.05 L44.79 24.66" stroke="#d8f3ff" stroke-width="0.8"/><path d="M53.44 24.58 L51.82 20.93" stroke="#d8f3ff" stroke-width="0.8"/><path d="M60.39 22.05 L59.29 18.21" stroke="#d8f3ff" stroke-width="0.8"/><path d="M67.62 20.52 L67.07 16.55" stroke="#d8f3ff" stroke-width="0.8"/><path d="M75.00 24.00 L75.00 16.00" stroke="#d8f3ff" stroke-width="2.1"/><text x="75.00" y="36.00" font-size="10" fill="#eefbff" text-anchor="middle">15</text><path d="M82.38 20.52 L82.93 16.55" stroke="#d8f3ff" stroke-width="0.8"/><path d="M89.61 22.05 L90.71 18.21" stroke="#d8f3ff" stroke-width="0.8"/><path d="M96.56 24.58 L98.18 20.93" stroke="#d8f3ff" stroke-width="0.8"/><path d="M103.09 28.05 L105.21 24.66" stroke="#d8f3ff" stroke-width="0.8"/><path d="M106.50 35.46 L111.64 29.34" stroke="#d8f3ff" stroke-width="2.1"/><text x="100.71" y="45.36" font-size="10" fill="#eefbff" text-anchor="middle">20</text><path d="M114.39 37.54 L117.36 34.86" stroke="#d8f3ff" stroke-width="0.8"/><path d="M118.94 43.36 L122.26 41.13" stroke="#d8f3ff" stroke-width="0.8"/><path d="M122.64 49.77 L126.23 48.01" stroke="#d8f3ff" stroke-width="0.8"/><path d="M125.41 56.62 L129.21 55.39" stroke="#d8f3ff" stroke-width="0.8"/><path d="M123.26 64.49 L131.13 63.10" stroke="#d8f3ff" stroke-width="2.1"/><text x="114.39" y="69.05" font-size="10" fill="#eefbff" text-anchor="middle">25</text><path d="M127.97 71.15 L131.97 71.01" stroke="#d8f3ff" stroke-width="0.8"/><path d="M127.71 78.54 L131.69 78.96" stroke="#d8f3ff" stroke-width="0.8"/><path d="M126.43 85.82 L130.31 86.79" stroke="#d8f3ff" stroke-width="0.8"/><path d="M124.14 92.85 L127.85 94.35" stroke="#d8f3ff" stroke-width="0.8"/><path d="M117.44 97.50 L124.36 101.50" stroke="#d8f3ff" stroke-width="2.1"/><text x="109.64" y="96.00" font-size="10" fill="#eefbff" text-anchor="middle">30</text><text x="75" y="101" font-size="9" text-anchor="middle" fill="#9ec9dc">rpm × 100</text><g id="tach-needle" transform="rotate(-120 75 73)"><path d="M72.9 82 L74.4 20 L75.6 20 L77.1 82 Z" fill="#ff784b" stroke="#ffb284" stroke-width=".4"/></g><circle cx="75" cy="73" r="6" fill="#253945" stroke="#a5c5d4"/></svg><b id="instrument-rpm">560</b><div class="cluster-secondary"><span>AdBlue</span><span class="unavailable-gauge">—</span></div></div>
+</div></section>
+
+<section id="nav-hud" aria-label="Mapa da região">
+
+ <div id="minimap" hidden><svg viewBox="-512 -512 1024 1024" aria-label="Mapa esquemático da pedreira, norte para cima">
+  <rect x="-512" y="-512" width="1024" height="1024" fill="#36433d"/>
+  <g fill="none" stroke="#67755d" stroke-width="12" opacity=".7"><ellipse cx="0" cy="-340" rx="204" ry="174"/><ellipse cx="0" cy="-340" rx="150" ry="128"/><ellipse cx="0" cy="-340" rx="92" ry="78"/></g>
+  <ellipse cx="0" cy="-340" rx="85" ry="70" fill="#90846d"/><ellipse cx="0" cy="375" rx="100" ry="78" fill="#90846d"/>
+  <path id="map-road" stroke="#b7a581" stroke-width="27" fill="none" stroke-linecap="round"/><path id="map-asphalt" stroke="#e0d5b4" stroke-width="17" fill="none" stroke-linecap="round"/>
+  <g fill="#f1e8d0" font-size="67" font-weight="700"><text x="20" y="-340">PEDREIRA</text><text x="45" y="445">OBRA</text><text x="-450" y="-405" fill="#dfad63">N</text></g>
+  <g fill="#dfad63" stroke="#17242d" stroke-width="5"><rect x="-34" y="-349" width="18" height="18"/><rect x="16" y="366" width="18" height="18"/></g><g id="map-marker"><circle r="47" fill="#121b20" stroke="#fff2d3" stroke-width="7"/><path d="M0 -42 L31 28 0 16 -31 28Z" fill="#dfad63"/></g>
+ </svg><small>VISÃO DA REGIÃO</small></div>
+</section><div id="hud"><div id="debug-body" hidden><span id="speed">0 km/h</span><span id="powertrain">N · 600 RPM</span><small id="parking-state" aria-live="polite"></small><small id="vehicle-name"></small><small><a href="?truck=tipper">Basculante</a> · <a href="?truck=tractor">Cavalo</a></small><small id="engine-load"></small><span id="fps">– FPS</span><small id="startup-stats"></small><small id="stream-stats"></small><small id="vegetation-stats"></small><small id="frame-profile"></small><small id="startup-trace"></small><small id="state">Carregando modelo...</small><small id="audio-state">Som desligado</small><small>Modelo: vinish.dev · CC BY 4.0</small></div></div><section id="load-panel"><div id="lab-body" hidden><label for="gross-mass">Peso total <output id="mass-value" for="gross-mass">6,5 t</output></label><input id="gross-mass" type="range" min="6.5" max="40" step="0.5" value="6.5" aria-label="Peso total em toneladas"><div class="load-range"><span id="min-mass">6,5 t</span><span id="max-mass">100 t</span></div><small id="load-limit"></small><small id="axle-load"></small><small id="mass-hint">Massa total simulada</small><div id="pressure-panel"><label for="tire-pressure">Calibragem <output id="pressure-value">8.5 bar</output></label><input type="range" id="tire-pressure" min="6" max="10" step=".5" value="8.5" aria-label="Pressão dos pneus em bar"><small id="tire-status"></small></div><div id="brake-panel"><small id="brake-temp"></small><progress id="brake-meter" max="1" value="1"></progress><small id="brake-eff"></small><small id="brake-actuation"></small><div id="wheel-panel"><label for="surface-select">Aderência</label><select id="surface-select"><option value="auto">Automático (mapa)</option><option value="asphalt">Asfalto seco</option><option value="dirt">Terra</option><option value="gravel">Cascalho</option><option value="grass">Grama</option><option value="rock">Rocha</option><option value="mud">Lama (teste)</option><option value="mixed">Misto (asfalto/lama)</option></select><small id="wheel-rpm"></small><small id="wheel-slip"></small><small id="wheel-surface"></small><small id="clutch-status"></small><small id="cab-status"></small><a href="?truck=tipper&amp;uphill=1">Subida 12%</a></div><a id="slope-link" href="?truck=tipper&amp;descent=1">Descida 12%</a></div></div></section><aside id="operation-panel" hidden aria-label="Comandos do veículo"><div id="cargo-panel" hidden><strong>Caçamba hidráulica</strong><div class="cargo-actions"><button id="cargo-load">Carregar</button><button id="cargo-gate">Destravar tampa</button><button id="cargo-raise">Elevar</button><button id="cargo-hold">Parar</button><button id="cargo-lower">Baixar</button></div><small id="cargo-status"></small><small id="cargo-mass"></small><small id="cargo-cg"></small><small id="cargo-dynamic"></small><small id="cargo-stability"></small><small>Selecione P ou N com estacionamento. Elevar + acelerar. Soltar pedal mantém a posição. Carregamento: pare dentro da baia amarela (pista: livre).</small></div><div id="diff-panel" hidden><strong>Bloqueio diferencial</strong><div id="diff-select" role="group" aria-label="Bloqueios do diferencial"><button data-differential="open" aria-label="Diferenciais livres">LIVRE</button><button data-differential="interaxle" aria-label="Bloqueio longitudinal">EIXOS</button><button data-differential="locked" aria-label="Bloqueio total">TOTAL</button></div><small id="diff-status" aria-live="polite"></small></div></aside><div id="quarry-loading" hidden><section id="quarry-loading-card" role="dialog" aria-modal="true" aria-labelledby="quarry-loading-title"><header><small id="quarry-loading-place">PEDREIRA · BAIA DE CARGA</small><h2 id="quarry-loading-title">Carregar caçamba</h2><label for="quarry-material">Material</label><select id="quarry-material"><option value="soil">Terra</option><option value="drySand">Areia seca</option><option value="wetSand">Areia úmida</option><option value="saturatedSand">Areia saturada</option><option value="ironOre">Minério de ferro</option></select><small id="quarry-material-info"></small></header><div id="quarry-load-options" role="group" aria-label="Quantidade de carga"><button data-load-fraction="0.25">25%</button><button data-load-fraction="0.5">50%</button><button data-load-fraction="0.75">75%</button><button data-load-fraction="1">100%</button><button data-load-fraction="over1" class="overpack">Overpack I</button><button data-load-fraction="over2" class="overpack">Overpack II</button><button data-load-fraction="over3" class="overpack">Overpack III</button></div><small id="quarry-load-warning" role="status"></small><p id="quarry-load-summary" aria-live="polite"></p><div class="quarry-dialog-actions"><button id="quarry-load-cancel">Cancelar</button><button id="quarry-load-confirm">Carregar</button></div><small>Freio de estacionamento acionado. Solte-o após carregar para seguir viagem.</small></section></div><aside id="quarry-load-progress" hidden aria-live="polite"><strong id="quarry-load-progress-text"></strong><progress id="quarry-load-meter" max="1" value="0"></progress><button id="quarry-load-stop">Parar carga</button></aside><aside id="delivery-panel" hidden aria-label="Entrega de material"><strong id="delivery-title"></strong><small id="delivery-material"></small><dl><dt>Carregado</dt><dd id="delivery-loaded"></dd><dt>Entregue</dt><dd id="delivery-delivered"></dd><dt>Derramado</dt><dd id="delivery-spilled"></dd><dt>Fora da baia</dt><dd id="delivery-outside"></dd><dt>Restante</dt><dd id="delivery-remaining"></dd></dl><small id="delivery-hint"></small><button id="delivery-prepare">Preparar descarga</button><button id="delivery-dismiss" hidden>Fechar</button></aside><div id="cargo-warning" hidden role="status"></div><div id="controls"><div id="brake-bank" role="group" aria-label="Comandos de frenagem"><button id="parking" aria-label="Freio de estacionamento" aria-pressed="false">Ⓟ</button><button id="engine-brake" aria-label="Freio motor, estágio 0" aria-pressed="false">FM 0</button></div><div id="steering-control" role="slider" tabindex="0" aria-label="Volante" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><svg id="steering-wheel" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" fill="#101820" fill-opacity=".66" stroke="#080d12" stroke-width="14"/><circle cx="80" cy="80" r="70" fill="none" stroke="#a4acb1" stroke-width="2"/><circle cx="80" cy="80" r="61" fill="none" stroke="#ffffff" stroke-opacity=".17" stroke-width="2"/><path d="M16 76 L62 68 L98 68 L144 76 L144 87 L98 84 L88 143 L72 143 L62 84 L16 87 Z" fill="#26333d" stroke="#b1bbc0" stroke-opacity=".5" stroke-width="1.5"/><circle cx="80" cy="80" r="23" fill="#111c25" stroke="#89979f" stroke-width="2"/><path d="M80 9 V20" stroke="#efc66c" stroke-width="6" stroke-linecap="round"/><text x="80" y="84" fill="#dbe4e9" text-anchor="middle" font-size="11" font-weight="bold">SBC</text></svg></div><div id="pedals"><div id="gear-control"><button id="gear-button" aria-label="Seletor da transmissão" aria-expanded="false" aria-controls="gear-menu">D</button>
+<section id="gear-menu" hidden aria-label="Módulo de transmissão">
+ <header class="transmission-head"><span>TRANSMISSÃO</span><button id="gear-close" aria-label="Fechar transmissão">×</button></header>
+ <div class="mechanical-console">
+  <div class="transmission-directions" role="group" aria-label="Posição do seletor">
+   <div class="lever-track" aria-hidden="true"><i class="lever-handle"></i></div>
+   <button data-mode="R" aria-label="Ré">R</button><button data-mode="N" aria-label="Neutro">N</button><button data-mode="D" aria-label="Marcha à frente">D</button><button data-mode="P" aria-label="Estacionamento">P</button>
+  </div>
+  <div class="mechanical-bank">
+   <div class="transmission-shift">
+    <div class="transmission-am" role="group" aria-label="Modo de troca"><button data-shift-mode="D" aria-label="Automático">AUTO</button><button data-shift-mode="M" aria-label="Manual">MAN</button></div>
+    <div id="manual-controls" hidden role="group" aria-label="Troca manual"><button id="shift-minus" aria-label="Reduzir marcha">−</button><button id="shift-plus" aria-label="Subir marcha">+</button></div>
+   </div>
+   <div id="transmission-programs">
+    <div id="drive-program" role="group" aria-label="Programa do câmbio">
+     <button data-program="economy" aria-label="Economy">ECO</button><button data-program="standard" aria-label="Standard">STD</button><button data-program="offroad" aria-label="Power Off-road">PWR</button>
+     <div class="rotary-bezel" aria-hidden="true"><div class="rotary-knob"><i></i><b>MODE</b></div></div>
+    </div>
+    <button id="creep-mode" aria-pressed="false" aria-label="Movimentação lenta"><span class="transmission-led"></span> MANOBRA</button>
+   </div>
+  </div>
+ </div>
+ <small id="gear-feedback" role="status"></small>
+</section></div>
+<button data-key="KeyB" aria-label="Freio de serviço">Freio</button><button data-key="ArrowUp" aria-label="Acelerador progressivo, deslize para cima para acelerar"><span>Acelerar</span><small id="pedal-value">0%</small></button></div></div><script>
+(function(){
+ var tips=[
+ 'Reduza a velocidade antes de entrar em curvas. Com carga, o caminhão precisa de mais espaço para frear.',
+ 'Em descidas, mantenha uma velocidade segura. A frenagem constante aquece os freios de serviço.',
+ 'Na pedreira, fique atento às mudanças de relevo e evite manobras bruscas.',
+ 'Ajuste o peso do veículo com ele parado no modo laboratório.',
+ 'Use o freio de estacionamento antes de deixar o caminhão imobilizado.'
+ ];
+ var started=Date.now(),timer=setInterval(function(){
+  if(document.body.dataset.ui!=='loading'){clearInterval(timer);return;}
+  var seconds=Math.floor((Date.now()-started)/1000);
+  var i=Math.floor(seconds/6)%tips.length;
+  document.getElementById('tip-heading').textContent='DICA DE CONDUÇÃO · '+String(i+1).padStart(2,'0');
+  document.getElementById('tip-text').textContent=tips[i];
+  document.getElementById('boot-elapsed').textContent=seconds<15?'Tempo de carregamento: '+seconds+' s':'Ainda preparando os arquivos · '+seconds+' s. Mantenha a página aberta.';
+ },1000);
+ window.addEventListener('error',function(e){
+  if(document.body.dataset.ui==='loading'&&e.target&&e.target.tagName==='SCRIPT'){
+   document.body.dataset.ui='error';document.getElementById('boot-text').textContent='Não foi possível carregar os arquivos iniciais.';
+   document.getElementById('boot-detail').textContent='Verifique a conexão e tente novamente.';
+   document.getElementById('boot-file-percent').textContent='ERRO';document.getElementById('boot-bar').dataset.mode='determinate';
+   document.getElementById('menu-error').hidden=false;
+  }
+ },true);
+})();
+</script></body></html>
